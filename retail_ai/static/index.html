@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RetailMind AI</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><path d='M4 0 8 4 4 8 0 4Z' fill='%231d3f99'/></svg>">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="#home"><span class="mark" aria-hidden="true"></span>RetailMind AI</a>
+  <div class="links">
+    <a href="#home">Home</a>
+    <a href="#overview">Dashboard</a>
+    <a href="#ask">Agent chat</a>
+    <a href="#products">Products</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#policies">Knowledge base</a>
+    <a href="#system">Architecture</a>
+  </div>
+</nav>
+
+<main>
+<section id="home">
+  <div class="hero">
+    <div>
+      <h1>Five AI agents that run your retail analysis</h1>
+      <p>Sales, customer complaints and company policy, answered in one place with the sources shown.</p>
+      <div class="cta"><a class="button" href="#ask">Talk to the agents</a><a class="button ghost" href="#overview">Open dashboard</a></div>
+    </div>
+    <figure>
+      <svg class="net" viewBox="0 0 560 460" aria-label="Manager agent connected to four specialist agents">
+        <g class="links-svg"><path id="p0" d="M280 220 L110 80" stroke="#ff7a9c"/><path id="p1" d="M280 220 L450 80" stroke="#4cc9f0"/><path id="p2" d="M280 220 L110 360" stroke="#4ade9f"/><path id="p3" d="M280 220 L450 360" stroke="#ffc857"/></g><g class="dots"><circle r="5" fill="#ff7a9c"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#p0"/></animateMotion></circle><circle r="5" fill="#4cc9f0"><animateMotion dur="2.8s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle><circle r="5" fill="#4ade9f"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle><circle r="5" fill="#ffc857"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle></g>
+        <circle class="core" cx="280" cy="220" r="66"/>
+        <text class="glyph" x="280" y="218">🧠</text><text x="280" y="250">Manager</text>
+        <g class="node" tabindex="0" role="button" data-q="Which product received the most defect complaints?" aria-label="Ask: Which product received the most defect complaints?" style="--c:#ff7a9c"><circle cx="110" cy="80" r="54"/><text x="110" y="158">Classification</text><text class="glyph" x="110" y="89">🏷️</text></g><g class="node" tabindex="0" role="button" data-q="Which product generated the highest revenue?" aria-label="Ask: Which product generated the highest revenue?" style="--c:#4cc9f0"><circle cx="450" cy="80" r="54"/><text x="450" y="158">Data analyst</text><text class="glyph" x="450" y="89">📈</text></g><g class="node" tabindex="0" role="button" data-q="Can a customer replace defective earbuds after five days?" aria-label="Ask: Can a customer replace defective earbuds after five days?" style="--c:#4ade9f"><circle cx="110" cy="360" r="54"/><text x="110" y="438">Knowledge</text><text class="glyph" x="110" y="369">📚</text></g><g class="node" tabindex="0" role="button" data-q="Which products should management investigate first?" aria-label="Ask: Which products should management investigate first?" style="--c:#ffc857"><circle cx="450" cy="360" r="54"/><text x="450" y="438">Recommendation</text><text class="glyph" x="450" y="369">💡</text></g>
+      </svg>
+      <figcaption>Select an agent to see it answer a question.</figcaption>
+    </figure>
+  </div>
+  <dl class="ledger" id="heroStats"></dl>
+</section>
+<section id="overview">
+  <header>
+    <div><h1>Sales and customer overview</h1><p class="hint">January to June 2026, completed orders</p></div>
+    <label class="slicer">City <select id="city"><option value="">All cities</option></select></label>
+  </header>
+  <dl class="kpis" id="ledger"></dl>
+  <div class="grid">
+    <div class="panel w8"><h2>Monthly revenue after discount</h2><div id="trend"></div></div>
+    <div class="panel w4"><h2>Review categories</h2><div id="byCategory" class="donut"></div></div>
+    <div class="panel w5"><h2>Revenue by product</h2><div id="byProduct"></div></div>
+    <div class="panel w3"><h2>Revenue by city</h2><div id="byCity"></div><p class="hint">Select a city to filter the page.</p></div>
+    <div class="panel w4"><h2>Investigate first</h2><ol id="priority"></ol><p class="hint">All cities. Based on defect rate, other complaints and revenue.</p></div>
+    <div class="panel w6"><h2>Online vs store revenue</h2><div id="byChannel"></div></div>
+    <div class="panel w6"><h2>Orders by status</h2><div id="byStatus"></div></div>
+  </div>
+  <details class="panel"><summary>Report charts (PNG)</summary><div class="gallery" id="gallery"></div></details>
+</section>
+
+<section id="ask">
+  <header><h1>Ask the agents</h1><button class="ghost" id="clear">Clear conversation</button></header>
+  <div class="desk">
+    <div>
+      <div id="chat" aria-live="polite"></div>
+      <div class="suggest" id="suggest"></div>
+      <form id="askForm"><input id="question" maxlength="500" placeholder="Ask about sales, complaints or policy" aria-label="Your question" autocomplete="off"><button>Ask</button></form>
+    </div>
+    <aside class="route" aria-label="Which agents worked on your question">
+      <h2>Agent route</h2>
+      <ul id="route">
+        <li data-agent="ManagerAgent"><b>Manager</b><span>Reads the question and delegates</span></li>
+        <li data-agent="DataAnalystAgent"><b>Data analyst</b><span>Sales and business metrics</span></li>
+        <li data-agent="ClassificationAgent"><b>Classification</b><span>Reviews and complaint patterns</span></li>
+        <li data-agent="KnowledgeAgent"><b>Knowledge</b><span>Policy retrieval with citations</span></li>
+        <li data-agent="RecommendationAgent"><b>Recommendation</b><span>Combines findings into actions</span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section id="products">
+  <header><h1>Products</h1><p class="hint">Select a column name to sort.</p></header>
+  <div class="scroll"><table><thead><tr id="productHead"></tr></thead><tbody id="productRows"></tbody></table></div>
+</section>
+
+<section id="reviews">
+  <header><h1>Customer reviews</h1><a class="button" href="/api/reviews.csv">Download CSV</a></header>
+  <form class="tryit" id="classifyForm">
+    <label for="sample">Try the classifier</label>
+    <div><input id="sample" maxlength="500" placeholder="The charger arrived broken"><button>Classify</button></div>
+    <output id="verdict"></output>
+  </form>
+  <div class="chips" id="chips"></div>
+  <div class="filters">
+    <input id="reviewSearch" placeholder="Search review text" aria-label="Search review text">
+    <select id="reviewProduct" aria-label="Product"><option value="">All products</option></select>
+  </div>
+  <ul class="reviewList" id="reviewRows"></ul>
+  <div class="pager"><button class="ghost" id="prev">Previous</button><span id="pageInfo"></span><button class="ghost" id="next">Next</button></div>
+</section>
+
+<section id="policies">
+  <header><h1>Policy library</h1></header>
+  <form class="filters" id="searchForm"><input id="search" placeholder="Search by meaning, for example: late parcel" aria-label="Search policies"><button>Search</button></form>
+  <div id="hits"></div>
+  <div class="docs" id="docs"></div>
+</section>
+
+<section id="system">
+  <header><h1>How it works</h1></header>
+  <h2>From documents to a cited answer</h2>
+  <ol class="steps">
+    <li><b>Load</b>Six company documents</li>
+    <li><b>Chunk</b>One passage per rule or product</li>
+    <li><b>Embed</b>TF-IDF and SVD vectors, with synonyms</li>
+    <li><b>Store</b>SQLite vector database</li>
+    <li><b>Retrieve</b>Closest passages by cosine similarity</li>
+    <li><b>Answer</b>Quote and cite, or say the information is missing</li>
+  </ol>
+  <h2>How the numbers are calculated</h2>
+  <dl class="method">
+    <dt>Revenue</dt><dd>Units × price × (1 − discount), completed orders only.</dd>
+    <dt>Defect rate</dt><dd>Defect complaints per 100 delivered orders, including returned ones.</dd>
+    <dt>Priority</dt><dd>50% defect rate, 20% other complaint rate, 30% revenue.</dd>
+    <dt>Classification</dt><dd>Keyword rules first, then similarity to labelled examples.</dd>
+  </dl>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

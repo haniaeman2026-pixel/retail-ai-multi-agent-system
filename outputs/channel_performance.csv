@@ -1,0 +1,3 @@
+channel,orders,units,gross_revenue,discounts,net_revenue
+Online,2231,6726,53746200,5423410.0,48322790.0
+Store,2274,6696,53549400,5363830.0,48185570.0
